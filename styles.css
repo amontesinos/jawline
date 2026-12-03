@@ -320,18 +320,129 @@ a {
 .cover-art-frame {
   position: relative;
   border: var(--border-thick);
-  background: var(--cobalt);
+  background: #1c2430;
   box-shadow: var(--shadow-hard);
   overflow: hidden;
-  min-height: 440px;
+  aspect-ratio: 1 / 1;
 }
 
 .cover-art-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  filter: contrast(1.06) saturate(1.04);
+  object-position: center center;
+}
+
+/* Manga-anime katakana SFX badges */
+.kana-sfx {
+  position: absolute;
+  font-family: 'Noto Sans JP', 'Bangers', sans-serif;
+  font-weight: 900;
+  color: var(--crimson);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 4px 4px 0 var(--ink);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 4;
+  user-select: none;
+}
+
+.cover-kana {
+  left: 12px;
+  bottom: 14px;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  color: var(--yellow);
+  transform: rotate(-8deg);
+  letter-spacing: 0.06em;
+}
+
+.manga-vertical-tag {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--ink);
+  color: var(--yellow);
+  border: 2.5px solid var(--paper-light);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  padding: 8px 5px;
+  z-index: 4;
+}
+
+/* Menacing Aura Toggle State on Character Portrait */
+.portrait-img-box.menacing-active {
+  box-shadow: inset 0 0 0 5px var(--crimson);
+}
+
+.aura-glyph {
+  position: absolute;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: #a820c9;
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 3px 3px 0 var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 3;
+}
+
+.portrait-img-box.menacing-active .aura-glyph {
+  opacity: 1;
+  animation: aura-rumble 0.45s infinite alternate ease-in-out;
+}
+
+.aura-g1 { top: 14px; left: 16px; transform: rotate(-12deg); }
+.aura-g2 { top: 58px; right: 18px; font-size: 2.6rem; color: var(--crimson); transform: rotate(10deg); }
+.aura-g3 { bottom: 68px; left: 18px; font-size: 1.9rem; color: var(--yellow); transform: rotate(-6deg); }
+
+@keyframes aura-rumble {
+  0% { transform: translate(0, 0) rotate(-10deg) scale(1); }
+  100% { transform: translate(2px, -4px) rotate(-6deg) scale(1.08); }
+}
+
+.portrait-btn-row {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  z-index: 4;
+}
+
+.portrait-sfx-btn {
+  background: var(--yellow);
+  color: var(--ink);
+  border: var(--border-med);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: 'Bangers', cursive;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  padding: 5px 11px;
+  cursor: pointer;
+}
+
+.portrait-sfx-btn:hover {
+  background: var(--crimson);
+  color: var(--yellow);
+}
+
+.portrait-aura-btn {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.portrait-aura-btn.active {
+  background: #8a1ca8;
+  color: #ffffff;
 }
 
 .caption-box {
@@ -591,26 +702,6 @@ a {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-}
-
-.portrait-sfx-btn {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  background: var(--yellow);
-  color: var(--ink);
-  border: var(--border-med);
-  box-shadow: 3px 3px 0 var(--ink);
-  font-family: 'Bangers', cursive;
-  font-size: 1.15rem;
-  letter-spacing: 0.05em;
-  padding: 5px 11px;
-  cursor: pointer;
-}
-
-.portrait-sfx-btn:hover {
-  background: var(--crimson);
-  color: var(--yellow);
 }
 
 .portrait-caption {

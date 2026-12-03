@@ -5,14 +5,13 @@
 (function () {
   'use strict';
 
-  // ---- 1. Anime Portrait Sound-Effect Popper ----
+  // ---- 1. Anime Portrait SFX Popper & Menacing Aura Toggle ----
   const sfxWords = [
-    'SHHHHH!',
-    'CHISEL!',
-    'GLINT!',
-    'SHRRRK!',
-    'MEW-SLASH!',
-    'CRUNCH!',
+    'SHRRRK! ズバッ',
+    'ゴゴゴ MENACING!',
+    'CHISEL! シャキーン',
+    'GLINT! キラッ',
+    'KRA-KOOM! ドドド',
     'RAZOR-EDGE!'
   ];
   let sfxIndex = 0;
@@ -38,7 +37,18 @@
     });
   }
 
-  // ---- 2. Interactive Jaw-Pass Calculator ----
+  const auraBtn = document.getElementById('aura-toggle-btn');
+  const portraitBox = document.getElementById('portrait-box');
+  if (auraBtn && portraitBox) {
+    auraBtn.addEventListener('click', function (e) {
+      const isOn = portraitBox.classList.toggle('menacing-active');
+      auraBtn.classList.toggle('active', isOn);
+      auraBtn.textContent = isOn ? 'ゴゴゴ AURA: ON' : 'ゴゴゴ AURA: OFF';
+      spawnSfxPop(e.clientX, e.clientY, isOn ? 'ゴゴゴゴ!' : 'CALM...');
+    });
+  }
+
+  // ---- 2. Interactive Storm Scouter / Jaw-Pass Calculator ----
   const depthInput = document.getElementById('snow-depth');
   const depthReadout = document.getElementById('depth-readout');
   const surfaceButtons = document.querySelectorAll('[data-surface]');
@@ -81,18 +91,18 @@
     const seconds = Math.max(4, Math.round(rawPasses * 3.4));
     const price = Math.round(s.price + d.extra + Math.max(0, state.depth - 8) * 1.15);
 
-    let sfx = 'SWOOSH!';
-    let verdict = 'One casual left-profile stroll clears your ' + s.label + ' to bare concrete. Zero sweat.';
+    let sfx = 'SWOOSH! シュッ';
+    let verdict = 'B-Rank Flurry. One casual smirk clears your ' + s.label + ' to bare concrete. Collar stays unbuttoned.';
 
     if (state.depth >= 30 || state.density === 'glacier') {
-      sfx = 'KRA-KOOM!';
-      verdict = 'Heavy winter boss battle detected! Deploying maximum 91.4-degree chin bevel and dramatic anime wind.';
+      sfx = 'KRA-KOOM! ドドド';
+      verdict = 'S-CLASS BLIZZARD BOSS! Deploying maximum 91.4-degree mandible cleave with full orchestral anime soundtrack.';
     } else if (state.depth >= 16 || state.density === 'wet') {
-      sfx = 'SHRRRK!';
-      verdict = 'Classic two-pass jawline carve. Neighbors will drop their plastic shovels and applaud.';
+      sfx = 'SHRRRK! ズバッ';
+      verdict = 'A-Rank Storm detected. Classic two-pass jawline cleave clears your ' + s.label + ' while neighbors drop their shovels.';
     } else if (state.depth <= 6) {
-      sfx = 'SHHHHH!';
-      verdict = 'Warm-up territory. Cleared with a single confident head turn and a complimentary wink.';
+      sfx = 'GLINT! キラッ';
+      verdict = 'Warm-up episode. Cleared with a single confident head turn and a complimentary floral-shirt breeze.';
     }
 
     outSfx.textContent = sfx;
@@ -152,7 +162,7 @@
       stampBox.classList.add('visible');
 
       const rect = couponForm.getBoundingClientRect();
-      spawnSfxPop(rect.left + rect.width / 2, Math.max(90, rect.top + 40), 'DISPATCHED!');
+      spawnSfxPop(rect.left + rect.width / 2, Math.max(90, rect.top + 40), 'DISPATCHED! ゴゴゴ');
     });
   }
 })();
